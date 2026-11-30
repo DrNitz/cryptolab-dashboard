@@ -194,6 +194,8 @@ def compose(symbol, strategy, p=None, with_news=True, frame=None):
         "score": score, "bull": bull, "bear": bear, "bar_time": r["bar_time"],
         "price": px, "atr": atr, "rsi": r["rsi"], "vol_ratio": r["vol_ratio"],
         "bias_up": r["bias_up"], "bias": r["bias"], "notes": notes, "news": news,
+        "bull_pat": r["bull_pat"], "bear_pat": r["bear_pat"],
+        "bull_engulf": r["bull_engulf"], "bear_engulf": r["bear_engulf"],
         "entry_low": px - 0.25 * atr if direction != "NO TRADE" else None,
         "entry_high": px + 0.25 * atr if direction != "NO TRADE" else None,
         "stop": stop if direction != "NO TRADE" else None,

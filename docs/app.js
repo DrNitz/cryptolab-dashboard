@@ -218,6 +218,43 @@
     }
   }
 
+  function renderActivity(a) {
+    var box = document.getElementById("activity-summary");
+    var table = document.getElementById("activity-events");
+    var note = document.getElementById("activity-explanation");
+    box.textContent = "";
+    table.textContent = "";
+    if (!a) {
+      note.textContent = "Automation activity feed is not available yet.";
+      box.appendChild(metric("Activity feed", "not available"));
+      return;
+    }
+    note.textContent = a.explanation || "Hourly simulation notes.";
+    box.appendChild(metric("Last run", shortTime(a.updated_at)));
+    box.appendChild(metric("Bars processed", a.bars_processed_this_run));
+
+    var events = a.recent_events || [];
+    if (!events.length) {
+      var tr = make("tr");
+      var td = make("td", "", "No analysed bars recorded yet");
+      td.colSpan = 7;
+      tr.appendChild(td);
+      table.appendChild(tr);
+      return;
+    }
+    events.forEach(function (e) {
+      var tr = make("tr");
+      tr.appendChild(make("td", "", shortTime(e.time)));
+      tr.appendChild(make("td", "", e.pair));
+      tr.appendChild(make("td", "", e.strategy + " " + e.tf));
+      tr.appendChild(make("td", "", e.direction));
+      tr.appendChild(make("td", "num", e.score === null ? "n/a" : e.score + "/100"));
+      tr.appendChild(make("td", "", e.action));
+      tr.appendChild(make("td", "", (e.evidence || []).join(" ")));
+      table.appendChild(tr);
+    });
+  }
+
   function render() {
     if (!state.data) return;
     var cards = (state.data.cards || []).filter(function (c) {
@@ -253,10 +290,14 @@
         pairFilter.value = state.pair;
         variantFilter.value = state.variant;
         render();
-        fetch("paper.json", { cache: "no-store" })
+        fetch("data/paper.json", { cache: "no-store" })
           .then(function (res) { return res.ok ? res.json() : null; })
           .then(function (paper) { renderPaper(paper); })
           .catch(function () { renderPaper(null); });
+        fetch("data/cloud_activity.json", { cache: "no-store" })
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (activity) { renderActivity(activity); })
+          .catch(function () { renderActivity(null); });
       })
       .catch(function (err) {
         showError("Could not load the signal feed: " + err.message + ".");

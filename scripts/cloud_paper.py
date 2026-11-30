@@ -27,6 +27,7 @@ VARIANTS = ["SignalLab15", "SignalLab30", "SignalLab"]
 DOCS = ROOT / "docs" / "data"
 STATE_FILE = DOCS / "paper_state.json"
 SUMMARY_FILE = DOCS / "paper.json"
+ACTIVITY_FILE = DOCS / "cloud_activity.json"
 HISTORY = DOCS / "history"
 API = "https://api.binance.com/api/v3/klines"
 STAKE = 100.0
@@ -106,7 +107,7 @@ def close_position(state, pos, price, reason, when):
     state["open_positions"] = [p for p in state["open_positions"] if p["id"] != pos["id"]]
 
 
-def process(state, pair, strategy, frame, bar):
+def process(state, pair, strategy, frame, bar, events):
     tf = report.TF[strategy]
     p = report.params(strategy)
     sub = frame[frame["date"] <= bar["date"]]
@@ -114,6 +115,7 @@ def process(state, pair, strategy, frame, bar):
     if not signal:
         return
     prices = {pair: float(bar["close"])}
+    actions = []
 
     for pos in list(state["open_positions"]):
         if pos["pair"] != pair or pos["strategy"] != strategy:
@@ -121,12 +123,16 @@ def process(state, pair, strategy, frame, bar):
         hold = (pd.Timestamp(bar["date"]) - pd.Timestamp(pos["open_time"])).total_seconds() / 60
         if bar["low"] <= pos["stop"]:
             close_position(state, pos, pos["stop"], "stop_loss", str(bar["date"]))
+            actions.append("EXIT stop_loss")
         elif bar["high"] >= pos["target2"]:
             close_position(state, pos, pos["target2"], "target_2", str(bar["date"]))
+            actions.append("EXIT target_2")
         elif hold >= HOLD_BARS * report.BAR_MINUTES[tf]:
             close_position(state, pos, float(bar["close"]), "time_exit", str(bar["date"]))
+            actions.append("EXIT time_exit")
         elif signal["direction"] == "BEARISH":
             close_position(state, pos, float(bar["close"]), "bearish_signal", str(bar["date"]))
+            actions.append("EXIT bearish_signal")
 
     taken = any(pos["pair"] == pair and pos["strategy"] == strategy
                 for pos in state["open_positions"])
@@ -142,7 +148,19 @@ def process(state, pair, strategy, frame, bar):
                 "stop": signal["stop"], "target1": signal["target1"],
                 "target2": signal["target2"], "score": signal["score"],
             })
+            actions.append("ENTRY")
 
+    events.append({
+        "time": str(bar["date"]), "pair": pair, "strategy": strategy, "tf": tf,
+        "direction": signal["direction"], "score": signal["score"],
+        "bull": signal["bull"], "bear": signal["bear"],
+        "price": round(signal["price"], 4), "rsi": round(signal["rsi"], 1),
+        "volume_ratio": signal["vol_ratio"],
+        "bias": "UP" if signal["bias_up"] else "DOWN",
+        "pattern": "bullish" if signal["bull_pat"] else "bearish" if signal["bear_pat"] else "none",
+        "evidence": signal["notes"][:4],
+        "action": ", ".join(actions) if actions else "none",
+    })
     state["last_processed"][f"{pair}_{tf}"] = str(bar["date"])
 
 
@@ -150,6 +168,7 @@ def main():
     state = load_state()
     prices = {}
     processed = 0
+    events = []
     for pair in PAIRS:
         for strategy in VARIANTS:
             tf = report.TF[strategy]
@@ -166,7 +185,7 @@ def main():
             frame = frame.drop_duplicates(subset=["date"]).sort_values("date")
             bars = new_bars(state, pair, tf, fresh)
             for _, bar in bars.iterrows():
-                process(state, pair, strategy, frame, bar)
+                process(state, pair, strategy, frame, bar, events)
                 processed += 1
             snap = HISTORY / f"{pair.replace('/', '_')}_{tf}.csv"
             HISTORY.mkdir(parents=True, exist_ok=True)
@@ -200,6 +219,25 @@ def main():
         "mode": "SIMULATION IN GITHUB ACTIONS. NO REAL ORDERS.",
     }
     SUMMARY_FILE.write_text(json.dumps(summary, indent=2, default=str))
+
+    latest = {}
+    for ev in events:
+        latest[f"{ev['pair']}_{ev['strategy']}"] = ev
+    activity = {
+        "updated_at": state["updated_at"],
+        "bars_processed_this_run": processed,
+        "last_signals": list(latest.values()),
+        "recent_events": events[-80:][::-1],
+        "explanation": (
+            "Each hourly GitHub Action fetches public Binance candles, adds newly closed "
+            "bars to the local history, then scores trend, higher-timeframe bias, "
+            "candlestick pattern, volume and RSI. A bullish score opens a simulated long "
+            "when cash and slot limits allow. Stop, target, time exit or a bearish signal "
+            "closes it. No real orders."
+        ),
+    }
+    ACTIVITY_FILE.write_text(json.dumps(activity, indent=2, default=str))
+
     print(json.dumps({k: summary[k] for k in
                       ("updated_at", "equity", "total_return_pct", "open_positions",
                        "closed_trades", "bars_processed_this_run")}, indent=2))
