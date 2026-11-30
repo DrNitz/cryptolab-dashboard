@@ -220,14 +220,31 @@ def main():
     }
     SUMMARY_FILE.write_text(json.dumps(summary, indent=2, default=str))
 
+    previous_events = []
+    if ACTIVITY_FILE.exists():
+        try:
+            previous_events = json.loads(ACTIVITY_FILE.read_text()).get("recent_events", [])
+        except (json.JSONDecodeError, AttributeError):
+            previous_events = []
+    merged = previous_events + events
+    seen = set()
+    unique = []
+    for ev in reversed(merged):
+        key = (ev.get("time"), ev.get("pair"), ev.get("strategy"))
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(ev)
+    unique = unique[:80]
+
     latest = {}
-    for ev in events:
+    for ev in unique:
         latest[f"{ev['pair']}_{ev['strategy']}"] = ev
     activity = {
         "updated_at": state["updated_at"],
         "bars_processed_this_run": processed,
         "last_signals": list(latest.values()),
-        "recent_events": events[-80:][::-1],
+        "recent_events": unique,
         "explanation": (
             "Each hourly GitHub Action fetches public Binance candles, adds newly closed "
             "bars to the local history, then scores trend, higher-timeframe bias, "
