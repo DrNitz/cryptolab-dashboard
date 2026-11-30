@@ -1,4 +1,7 @@
-# Crypto Signal Lab — 15m / 30m / 1h variants
+# Crypto Signal Lab (15m, 30m, 1h variants)
+
+Live dashboard: http://drnitz.com/cryptolab-dashboard/ (redirect from https://drnitz.github.io/cryptolab-dashboard/).
+GitHub Pages serves the `docs/` folder from `main`.
 
 Crypto-only intraday. **freqtrade 2026.10** installed locally in `libs/` (no system changes).
 Everything runs in **dry-run / simulation**. No real orders are ever placed.
@@ -24,7 +27,9 @@ The config deliberately has **no `timeframe` key**, so each strategy's own timef
 - `user_data/results/learn_log.jsonl` — every optimize/verify result, with variant tag
 - `scripts/learn.py` — learning loop
 - `scripts/report.py` — on-demand signal card
-- `../marketsearch.py` — keyless news (Google News RSS)
+- `scripts/publish_site.py` — writes `docs/data/data.json` and 900-bar history snapshots
+- `docs/` — static dashboard served by GitHub Pages
+- `marketsearch.py` — keyless news (Google News RSS)
 
 ## Commands
 
@@ -74,6 +79,12 @@ Failed configs stay in `learn_log.jsonl` and are never promoted.
 Do **not** re-optimize every 15/30 minutes. Re-optimize weekly or after a fixed block of new
 closed candles; keep parameters locked during the paper run. Every closed candle is *evaluated*
 live, but parameters do not change mid-run. This is what prevents overfitting to noise.
+
+## Dashboard refresh
+
+- GitHub Actions refreshes `docs/data/data.json` daily at 06:00 UTC from the committed 900-bar snapshots in `docs/data/history/`.
+- For a locally generated feed including news tone, run `python3 scripts/publish_site.py`, then commit and push `docs/data`.
+- The dashboard itself never places orders, and neither does the daily action.
 
 ## Reality check
 
