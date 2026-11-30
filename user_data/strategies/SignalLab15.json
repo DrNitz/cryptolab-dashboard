@@ -1,0 +1,14 @@
+{
+  "strategy_name": "SignalLab15",
+  "ft_stratparam_v": 1,
+  "params": {
+    "buy_rsi_max": 55,
+    "buy_rsi_min": 36,
+    "ema_fast": 26,
+    "ema_slow": 74,
+    "entry_mode": "pattern",
+    "pattern_mode": "pinbar",
+    "vol_mult": 1.36,
+    "sell_rsi": 79
+  }
+}

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Wrapper: run freqtrade with the locally installed dependencies.
+set -e
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+export PYTHONPATH="$ROOT/libs${PYTHONPATH:+:$PYTHONPATH}"
+cd "$ROOT"
+exec python3 -m freqtrade "$@"

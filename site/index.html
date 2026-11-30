@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto Signal Lab Dashboard</title>
+  <meta name="description" content="Simulation dashboard for crypto signal strategies.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Crypto Signal Lab</h1>
+        <p class="subtitle">1H, 30m and 15m strategy monitoring, simulation only.</p>
+      </div>
+      <div class="topbar-meta">
+        <span class="mode-tag">SIMULATION</span>
+        <span id="updated" class="updated">Loading feed time</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="Dashboard filters">
+      <div class="field">
+        <label for="pair-filter">Pair</label>
+        <select id="pair-filter">
+          <option value="all">All pairs</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="variant-filter">Variant</label>
+        <select id="variant-filter">
+          <option value="all">All variants</option>
+        </select>
+      </div>
+      <button id="refresh" type="button">Refresh feed</button>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite">Loading signal feed.</div>
+
+    <section class="section" aria-labelledby="signals-heading">
+      <div class="section-head">
+        <h2 id="signals-heading">Current signals</h2>
+        <p class="section-note">Scores come from closed candles and the latest news scan.</p>
+      </div>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <div class="review-grid">
+      <section class="section" aria-labelledby="leaderboard-heading">
+        <div class="section-head">
+          <h2 id="leaderboard-heading">Variant review</h2>
+          <p class="section-note">Walk forward results. Qualified means at least two passes across three windows.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Variant</th><th scope="col">Runs</th><th scope="col">Pass</th><th scope="col">Avg exp</th><th scope="col">Avg trades</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody id="leaderboard"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="runs-heading">
+        <div class="section-head">
+          <h2 id="runs-heading">Recent runs</h2>
+          <p class="section-note">Last twelve recorded backtests and optimisations.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Window</th><th scope="col">Variant</th><th scope="col">Trades</th><th scope="col">Exp</th><th scope="col">PF</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody id="runs"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="data-heading">
+      <div class="section-head">
+        <h2 id="data-heading">Data feed status</h2>
+        <p class="section-note">Bars retained locally for each execution timeframe.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Timeframe</th><th scope="col">Pair</th><th scope="col">Bars</th><th scope="col">From</th><th scope="col">To</th></tr>
+          </thead>
+          <tbody id="data-status"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Simulation only. No order is placed by this dashboard or the scripts behind it. Every trading decision is yours.</p>
+  </footer>
+</body>
+</html>

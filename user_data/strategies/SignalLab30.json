@@ -1,0 +1,14 @@
+{
+  "strategy_name": "SignalLab30",
+  "ft_stratparam_v": 1,
+  "params": {
+    "buy_rsi_max": 66,
+    "buy_rsi_min": 39,
+    "ema_fast": 23,
+    "ema_slow": 86,
+    "entry_mode": "both",
+    "pattern_mode": "engulfing",
+    "vol_mult": 2.44,
+    "sell_rsi": 82
+  }
+}
