@@ -24,7 +24,7 @@ import report
 
 PAIRS = ["BTC/USDT", "ETH/USDT", "SOL/USDT"]
 VARIANTS = ["SignalLab15", "SignalLab30", "SignalLab"]
-SITE = ROOT / "site"
+SITE = ROOT / "docs"
 HISTORY = SITE / "data" / "history"
 OUT = SITE / "data" / "data.json"
 LOG = ROOT / "user_data" / "results" / "learn_log.jsonl"
