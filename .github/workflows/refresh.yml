@@ -1,15 +1,15 @@
-name: Refresh dashboard data
+name: Run cloud paper engine
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  refresh:
+  paper:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,17 +21,20 @@ jobs:
       - name: Install data dependencies
         run: python3 -m pip install numpy pandas requests beautifulsoup4
 
-      - name: Generate signal feed
-        run: python3 scripts/publish_site.py --no-news
+      - name: Simulate closed candles and update virtual portfolio
+        run: python3 scripts/cloud_paper.py
 
-      - name: Commit updated feed
+      - name: Refresh dashboard signal feed
+        run: python3 scripts/publish_site.py --no-news --no-snapshots
+
+      - name: Commit simulation state
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add docs/data
           if git diff --cached --quiet; then
-            echo "No change in signal feed"
+            echo "No change in simulation state"
           else
-            git commit -m "Refresh live dashboard signal data"
+            git commit -m "Update cloud paper trading state"
             git push
           fi

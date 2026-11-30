@@ -1,0 +1,36 @@
+{
+  "updated_at": "2026-11-30T18:16:31+00:00",
+  "cash": 900.0,
+  "equity": 997.81,
+  "total_return_pct": -0.22,
+  "open_positions": 1,
+  "closed_trades": 0,
+  "wins": 0,
+  "losses": 0,
+  "profit_abs": 0,
+  "recent_trades": [],
+  "open_details": [
+    {
+      "id": "ETH/USDT_SignalLab15_1796014800",
+      "pair": "ETH/USDT",
+      "strategy": "SignalLab15",
+      "tf": "15m",
+      "open_time": "2026-11-30 05:00:00+00:00",
+      "open_price": 1681.71,
+      "amount": 0.059463284395050275,
+      "stake": 100.0,
+      "stop": 1606.03305,
+      "target1": 1698.5271,
+      "target2": 1732.1613,
+      "score": 65
+    }
+  ],
+  "equity_curve": [
+    {
+      "time": "2026-11-30T18:16:31+00:00",
+      "equity": 997.81
+    }
+  ],
+  "bars_processed_this_run": 1071,
+  "mode": "SIMULATION IN GITHUB ACTIONS. NO REAL ORDERS."
+}

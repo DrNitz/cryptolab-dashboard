@@ -180,6 +180,44 @@
     ]);
   }
 
+  function renderPaper(paper) {
+    var box = document.getElementById("paper-summary");
+    var table = document.getElementById("paper-trades");
+    box.textContent = "";
+    table.textContent = "";
+    if (!paper) {
+      box.appendChild(metric("Paper feed", "not available"));
+      return;
+    }
+    [
+      ["Equity", fmt(paper.equity, 2)],
+      ["Return", fmt(paper.total_return_pct, 2) + "%"],
+      ["Closed", paper.closed_trades],
+      ["Open", paper.open_positions]
+    ].forEach(function (pair) { box.appendChild(metric(pair[0], pair[1])); });
+
+    var trades = paper.recent_trades || [];
+    if (!trades.length) {
+      var tr = make("tr");
+      var td = make("td", "", "No simulated trades yet");
+      td.colSpan = 5;
+      tr.appendChild(td);
+      table.appendChild(tr);
+    } else {
+      trades.forEach(function (t) {
+        var tr = make("tr");
+        [
+          shortTime(t.close_time),
+          t.pair,
+          t.strategy,
+          t.exit_reason,
+          fmt(t.profit_abs, 2)
+        ].forEach(function (v, i) { tr.appendChild(make("td", i === 4 ? "num" : "", v)); });
+        table.appendChild(tr);
+      });
+    }
+  }
+
   function render() {
     if (!state.data) return;
     var cards = (state.data.cards || []).filter(function (c) {
@@ -215,6 +253,10 @@
         pairFilter.value = state.pair;
         variantFilter.value = state.variant;
         render();
+        fetch("paper.json", { cache: "no-store" })
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (paper) { renderPaper(paper); })
+          .catch(function () { renderPaper(null); });
       })
       .catch(function (err) {
         showError("Could not load the signal feed: " + err.message + ".");

@@ -80,6 +80,10 @@ Do **not** re-optimize every 15/30 minutes. Re-optimize weekly or after a fixed 
 closed candles; keep parameters locked during the paper run. Every closed candle is *evaluated*
 live, but parameters do not change mid-run. This is what prevents overfitting to noise.
 
+## Cloud paper engine
+
+`scripts/cloud_paper.py` runs hourly in GitHub Actions on the public repo. It fetches public Binance candles, evaluates every newly closed bar for all three variants, maintains a virtual portfolio in `docs/data/paper_state.json`, and writes a dashboard summary to `docs/data/paper.json`. Public repo runners are free and do not consume the account's included Actions minutes. No exchange keys and no real orders are involved.
+
 ## Dashboard refresh
 
 - GitHub Actions refreshes `docs/data/data.json` daily at 06:00 UTC from the committed 900-bar snapshots in `docs/data/history/`.

@@ -10,4 +10,5 @@ user_data/results/
 user_data/*.lock
 user_data/paper.pid
 *.log
+tradesv3*.sqlite
 .DS_Store
