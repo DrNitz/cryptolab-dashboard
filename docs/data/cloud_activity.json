@@ -1,5 +1,9 @@
 {
+<<<<<<< Updated upstream
   "updated_at": "2026-12-01T13:40:38+00:00",
+=======
+  "updated_at": "2026-12-01T13:40:59+00:00",
+>>>>>>> Stashed changes
   "bars_processed_this_run": 132,
   "last_signals": [
     {
