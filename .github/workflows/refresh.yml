@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: cloud-paper-run
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   paper:
