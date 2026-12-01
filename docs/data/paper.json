@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-01T06:38:22+00:00",
+  "updated_at": "2026-12-01T07:19:28+00:00",
   "cash": 900.0,
-  "equity": 1001.0,
+  "equity": 1000.96,
   "total_return_pct": 0.1,
   "open_positions": 1,
   "closed_trades": 0,
@@ -65,8 +65,12 @@
     {
       "time": "2026-12-01T06:38:22+00:00",
       "equity": 1001.0
+    },
+    {
+      "time": "2026-12-01T07:19:28+00:00",
+      "equity": 1000.96
     }
   ],
-  "bars_processed_this_run": 60,
+  "bars_processed_this_run": 15,
   "mode": "SIMULATION IN GITHUB ACTIONS. NO REAL ORDERS."
 }
