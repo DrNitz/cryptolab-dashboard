@@ -9,6 +9,7 @@ Usage:
 
 import json
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -29,7 +30,9 @@ STATE_FILE = DOCS / "paper_state.json"
 SUMMARY_FILE = DOCS / "paper.json"
 ACTIVITY_FILE = DOCS / "cloud_activity.json"
 HISTORY = DOCS / "history"
-API = "https://api.binance.com/api/v3/klines"
+API = "https://api.kraken.com/0/public/OHLC"
+KRAKEN_INTERVAL = {"15m": 15, "30m": 30, "1h": 60}
+KRAKEN_PAIR = {"BTC/USDT": "XBTUSDT", "ETH/USDT": "ETHUSDT", "SOL/USDT": "SOLUSDT"}
 STAKE = 100.0
 MAX_OPEN = 3
 HOLD_BARS = 120
@@ -54,21 +57,34 @@ def save_state(state):
 
 
 def fetch_klines(pair, tf, limit=120):
-    symbol = pair.replace("/", "")
-    r = requests.get(API, params={"symbol": symbol, "interval": tf, "limit": limit},
-                     timeout=25)
-    r.raise_for_status()
-    rows = r.json()
+    """Public Kraken OHLC. Binance returns HTTP 451 from GitHub's US runners."""
+    payload = None
+    for attempt in range(3):
+        try:
+            r = requests.get(API, params={
+                "pair": KRAKEN_PAIR[pair], "interval": KRAKEN_INTERVAL[tf],
+            }, timeout=25)
+            r.raise_for_status()
+            payload = r.json()
+            break
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(2 * (attempt + 1))
+    if payload is None:
+        raise RuntimeError("no Kraken response")
+    if payload.get("error"):
+        raise RuntimeError(f"Kraken error: {payload['error']}")
+    rows = next(iter(payload["result"].values()))
     df = pd.DataFrame(rows, columns=[
-        "open_time", "open", "high", "low", "close", "volume",
-        "close_time", "quote_asset_volume", "trades", "taker_buy_base",
-        "taker_buy_quote", "ignore",
+        "time", "open", "high", "low", "close", "vwap", "volume", "count",
     ])
-    df["date"] = pd.to_datetime(df["open_time"], unit="ms", utc=True)
+    df["date"] = pd.to_datetime(df["time"], unit="s", utc=True)
     for c in ("open", "high", "low", "close", "volume"):
         df[c] = pd.to_numeric(df[c])
     now = pd.Timestamp.now(tz="UTC")
     df = df[df["date"] <= now - pd.Timedelta(minutes=report.BAR_MINUTES[tf])]
+    df = df.tail(limit)
     return df[["date", "open", "high", "low", "close", "volume"]]
 
 
@@ -246,7 +262,7 @@ def main():
         "last_signals": list(latest.values()),
         "recent_events": unique,
         "explanation": (
-            "Each hourly GitHub Action fetches public Binance candles, adds newly closed "
+            "Each hourly GitHub Action fetches public Kraken candles, adds newly closed "
             "bars to the local history, then scores trend, higher-timeframe bias, "
             "candlestick pattern, volume and RSI. A bullish score opens a simulated long "
             "when cash and slot limits allow. Stop, target, time exit or a bearish signal "

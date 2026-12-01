@@ -82,7 +82,7 @@ live, but parameters do not change mid-run. This is what prevents overfitting to
 
 ## Cloud paper engine
 
-`scripts/cloud_paper.py` runs hourly in GitHub Actions on the public repo. It fetches public Binance candles, evaluates every newly closed bar for all three variants, maintains a virtual portfolio in `docs/data/paper_state.json`, and writes a dashboard summary to `docs/data/paper.json`. Public repo runners are free and do not consume the account's included Actions minutes. No exchange keys and no real orders are involved.
+`scripts/cloud_paper.py` runs hourly in GitHub Actions on the public repo. It fetches public Kraken candles, evaluates every newly closed bar for all three variants, maintains a virtual portfolio in `docs/data/paper_state.json`, and writes a dashboard summary to `docs/data/paper.json`. Public repo runners are free and do not consume the account's included Actions minutes. No exchange keys and no real orders are involved.
 
 ## Dashboard refresh
 
