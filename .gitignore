@@ -11,4 +11,7 @@ user_data/*.lock
 user_data/paper.pid
 *.log
 tradesv3*.sqlite
+local/data/
+local/state.json
+local/trades.sqlite
 .DS_Store
