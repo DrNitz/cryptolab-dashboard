@@ -1,90 +1,26 @@
 {
-  "updated_at": "2026-12-01T04:03:31+00:00",
+  "updated_at": "2026-12-01T04:19:25+00:00",
   "bars_processed_this_run": 0,
   "last_signals": [
     {
-      "time": "2026-11-30 18:15:00+00:00",
-      "pair": "BTC/USDT",
-      "strategy": "SignalLab15",
-      "tf": "15m",
-      "direction": "NO TRADE",
-      "score": 35,
-      "bull": 0,
-      "bear": 35,
-      "price": 58440.9,
-      "rsi": 35.3,
-      "volume_ratio": 0.93,
-      "bias": "DOWN",
-      "pattern": "none",
-      "evidence": [
-        "15m trend down or flat (+15 bear)",
-        "Higher-timeframe bias down (+15 bear)",
-        "Volume only 0.93x average (+5 bear)"
-      ],
-      "action": "none"
-    },
-    {
       "time": "2026-11-30 18:00:00+00:00",
-      "pair": "BTC/USDT",
-      "strategy": "SignalLab30",
-      "tf": "30m",
-      "direction": "NO TRADE",
-      "score": 35,
-      "bull": 0,
-      "bear": 35,
-      "price": 58440.9,
-      "rsi": 31.1,
-      "volume_ratio": 1.81,
-      "bias": "DOWN",
-      "pattern": "none",
-      "evidence": [
-        "30m trend down or flat (+15 bear)",
-        "Higher-timeframe bias down (+15 bear)",
-        "Volume only 1.81x average (+5 bear)"
-      ],
-      "action": "none"
-    },
-    {
-      "time": "2026-11-30 18:15:00+00:00",
-      "pair": "ETH/USDT",
-      "strategy": "SignalLab15",
-      "tf": "15m",
-      "direction": "NO TRADE",
-      "score": 35,
-      "bull": 10,
-      "bear": 35,
-      "price": 1636.0,
-      "rsi": 43.2,
-      "volume_ratio": 0.59,
-      "bias": "DOWN",
-      "pattern": "none",
-      "evidence": [
-        "15m trend down or flat (+15 bear)",
-        "Higher-timeframe bias down (+15 bear)",
-        "Volume only 0.59x average (+5 bear)",
-        "RSI 43.2 in buy band (+10)"
-      ],
-      "action": "none"
-    },
-    {
-      "time": "2026-11-30 18:00:00+00:00",
-      "pair": "ETH/USDT",
+      "pair": "SOL/USDT",
       "strategy": "SignalLab30",
       "tf": "30m",
       "direction": "NO TRADE",
       "score": 35,
       "bull": 10,
       "bear": 35,
-      "price": 1636.0,
-      "rsi": 40.3,
-      "volume_ratio": 0.72,
+      "price": 70.66,
+      "rsi": 41.4,
+      "volume_ratio": 0.58,
       "bias": "DOWN",
       "pattern": "none",
       "evidence": [
         "30m trend down or flat (+15 bear)",
         "Higher-timeframe bias down (+15 bear)",
-        "Volume only 0.72x average (+5 bear)",
-        "RSI 40.3 in buy band (+10)"
+        "Volume only 0.58x average (+5 bear)",
+        "RSI 41.4 in buy band (+10)"
       ],
       "action": "none"
     },
@@ -112,111 +48,111 @@
     },
     {
       "time": "2026-11-30 18:00:00+00:00",
-      "pair": "SOL/USDT",
+      "pair": "ETH/USDT",
       "strategy": "SignalLab30",
       "tf": "30m",
       "direction": "NO TRADE",
       "score": 35,
       "bull": 10,
       "bear": 35,
-      "price": 70.66,
-      "rsi": 41.4,
-      "volume_ratio": 0.58,
+      "price": 1636.0,
+      "rsi": 40.3,
+      "volume_ratio": 0.72,
       "bias": "DOWN",
       "pattern": "none",
       "evidence": [
         "30m trend down or flat (+15 bear)",
         "Higher-timeframe bias down (+15 bear)",
-        "Volume only 0.58x average (+5 bear)",
-        "RSI 41.4 in buy band (+10)"
+        "Volume only 0.72x average (+5 bear)",
+        "RSI 40.3 in buy band (+10)"
+      ],
+      "action": "none"
+    },
+    {
+      "time": "2026-11-30 18:15:00+00:00",
+      "pair": "ETH/USDT",
+      "strategy": "SignalLab15",
+      "tf": "15m",
+      "direction": "NO TRADE",
+      "score": 35,
+      "bull": 10,
+      "bear": 35,
+      "price": 1636.0,
+      "rsi": 43.2,
+      "volume_ratio": 0.59,
+      "bias": "DOWN",
+      "pattern": "none",
+      "evidence": [
+        "15m trend down or flat (+15 bear)",
+        "Higher-timeframe bias down (+15 bear)",
+        "Volume only 0.59x average (+5 bear)",
+        "RSI 43.2 in buy band (+10)"
+      ],
+      "action": "none"
+    },
+    {
+      "time": "2026-11-30 18:00:00+00:00",
+      "pair": "BTC/USDT",
+      "strategy": "SignalLab30",
+      "tf": "30m",
+      "direction": "NO TRADE",
+      "score": 35,
+      "bull": 0,
+      "bear": 35,
+      "price": 58440.9,
+      "rsi": 31.1,
+      "volume_ratio": 1.81,
+      "bias": "DOWN",
+      "pattern": "none",
+      "evidence": [
+        "30m trend down or flat (+15 bear)",
+        "Higher-timeframe bias down (+15 bear)",
+        "Volume only 1.81x average (+5 bear)"
+      ],
+      "action": "none"
+    },
+    {
+      "time": "2026-11-30 18:15:00+00:00",
+      "pair": "BTC/USDT",
+      "strategy": "SignalLab15",
+      "tf": "15m",
+      "direction": "NO TRADE",
+      "score": 35,
+      "bull": 0,
+      "bear": 35,
+      "price": 58440.9,
+      "rsi": 35.3,
+      "volume_ratio": 0.93,
+      "bias": "DOWN",
+      "pattern": "none",
+      "evidence": [
+        "15m trend down or flat (+15 bear)",
+        "Higher-timeframe bias down (+15 bear)",
+        "Volume only 0.93x average (+5 bear)"
       ],
       "action": "none"
     }
   ],
   "recent_events": [
     {
-      "time": "2026-11-30 18:15:00+00:00",
-      "pair": "BTC/USDT",
-      "strategy": "SignalLab15",
-      "tf": "15m",
-      "direction": "NO TRADE",
-      "score": 35,
-      "bull": 0,
-      "bear": 35,
-      "price": 58440.9,
-      "rsi": 35.3,
-      "volume_ratio": 0.93,
-      "bias": "DOWN",
-      "pattern": "none",
-      "evidence": [
-        "15m trend down or flat (+15 bear)",
-        "Higher-timeframe bias down (+15 bear)",
-        "Volume only 0.93x average (+5 bear)"
-      ],
-      "action": "none"
-    },
-    {
       "time": "2026-11-30 18:00:00+00:00",
-      "pair": "BTC/USDT",
-      "strategy": "SignalLab30",
-      "tf": "30m",
-      "direction": "NO TRADE",
-      "score": 35,
-      "bull": 0,
-      "bear": 35,
-      "price": 58440.9,
-      "rsi": 31.1,
-      "volume_ratio": 1.81,
-      "bias": "DOWN",
-      "pattern": "none",
-      "evidence": [
-        "30m trend down or flat (+15 bear)",
-        "Higher-timeframe bias down (+15 bear)",
-        "Volume only 1.81x average (+5 bear)"
-      ],
-      "action": "none"
-    },
-    {
-      "time": "2026-11-30 18:15:00+00:00",
-      "pair": "ETH/USDT",
-      "strategy": "SignalLab15",
-      "tf": "15m",
-      "direction": "NO TRADE",
-      "score": 35,
-      "bull": 10,
-      "bear": 35,
-      "price": 1636.0,
-      "rsi": 43.2,
-      "volume_ratio": 0.59,
-      "bias": "DOWN",
-      "pattern": "none",
-      "evidence": [
-        "15m trend down or flat (+15 bear)",
-        "Higher-timeframe bias down (+15 bear)",
-        "Volume only 0.59x average (+5 bear)",
-        "RSI 43.2 in buy band (+10)"
-      ],
-      "action": "none"
-    },
-    {
-      "time": "2026-11-30 18:00:00+00:00",
-      "pair": "ETH/USDT",
+      "pair": "SOL/USDT",
       "strategy": "SignalLab30",
       "tf": "30m",
       "direction": "NO TRADE",
       "score": 35,
       "bull": 10,
       "bear": 35,
-      "price": 1636.0,
-      "rsi": 40.3,
-      "volume_ratio": 0.72,
+      "price": 70.66,
+      "rsi": 41.4,
+      "volume_ratio": 0.58,
       "bias": "DOWN",
       "pattern": "none",
       "evidence": [
         "30m trend down or flat (+15 bear)",
         "Higher-timeframe bias down (+15 bear)",
-        "Volume only 0.72x average (+5 bear)",
-        "RSI 40.3 in buy band (+10)"
+        "Volume only 0.58x average (+5 bear)",
+        "RSI 41.4 in buy band (+10)"
       ],
       "action": "none"
     },
@@ -244,23 +180,87 @@
     },
     {
       "time": "2026-11-30 18:00:00+00:00",
-      "pair": "SOL/USDT",
+      "pair": "ETH/USDT",
       "strategy": "SignalLab30",
       "tf": "30m",
       "direction": "NO TRADE",
       "score": 35,
       "bull": 10,
       "bear": 35,
-      "price": 70.66,
-      "rsi": 41.4,
-      "volume_ratio": 0.58,
+      "price": 1636.0,
+      "rsi": 40.3,
+      "volume_ratio": 0.72,
       "bias": "DOWN",
       "pattern": "none",
       "evidence": [
         "30m trend down or flat (+15 bear)",
         "Higher-timeframe bias down (+15 bear)",
-        "Volume only 0.58x average (+5 bear)",
-        "RSI 41.4 in buy band (+10)"
+        "Volume only 0.72x average (+5 bear)",
+        "RSI 40.3 in buy band (+10)"
+      ],
+      "action": "none"
+    },
+    {
+      "time": "2026-11-30 18:15:00+00:00",
+      "pair": "ETH/USDT",
+      "strategy": "SignalLab15",
+      "tf": "15m",
+      "direction": "NO TRADE",
+      "score": 35,
+      "bull": 10,
+      "bear": 35,
+      "price": 1636.0,
+      "rsi": 43.2,
+      "volume_ratio": 0.59,
+      "bias": "DOWN",
+      "pattern": "none",
+      "evidence": [
+        "15m trend down or flat (+15 bear)",
+        "Higher-timeframe bias down (+15 bear)",
+        "Volume only 0.59x average (+5 bear)",
+        "RSI 43.2 in buy band (+10)"
+      ],
+      "action": "none"
+    },
+    {
+      "time": "2026-11-30 18:00:00+00:00",
+      "pair": "BTC/USDT",
+      "strategy": "SignalLab30",
+      "tf": "30m",
+      "direction": "NO TRADE",
+      "score": 35,
+      "bull": 0,
+      "bear": 35,
+      "price": 58440.9,
+      "rsi": 31.1,
+      "volume_ratio": 1.81,
+      "bias": "DOWN",
+      "pattern": "none",
+      "evidence": [
+        "30m trend down or flat (+15 bear)",
+        "Higher-timeframe bias down (+15 bear)",
+        "Volume only 1.81x average (+5 bear)"
+      ],
+      "action": "none"
+    },
+    {
+      "time": "2026-11-30 18:15:00+00:00",
+      "pair": "BTC/USDT",
+      "strategy": "SignalLab15",
+      "tf": "15m",
+      "direction": "NO TRADE",
+      "score": 35,
+      "bull": 0,
+      "bear": 35,
+      "price": 58440.9,
+      "rsi": 35.3,
+      "volume_ratio": 0.93,
+      "bias": "DOWN",
+      "pattern": "none",
+      "evidence": [
+        "15m trend down or flat (+15 bear)",
+        "Higher-timeframe bias down (+15 bear)",
+        "Volume only 0.93x average (+5 bear)"
       ],
       "action": "none"
     }
