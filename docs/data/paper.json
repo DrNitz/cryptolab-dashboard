@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-02T21:19:22+00:00",
+  "updated_at": "2026-12-02T22:19:28+00:00",
   "cash": 901.15,
-  "equity": 1000.15,
-  "total_return_pct": 0.02,
+  "equity": 998.9,
+  "total_return_pct": -0.11,
   "open_positions": 1,
   "closed_trades": 2,
   "wins": 1,
@@ -156,6 +156,10 @@
     {
       "time": "2026-12-02T21:19:22+00:00",
       "equity": 1000.15
+    },
+    {
+      "time": "2026-12-02T22:19:28+00:00",
+      "equity": 998.9
     }
   ],
   "bars_processed_this_run": 21,
