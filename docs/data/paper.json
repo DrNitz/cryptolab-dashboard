@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-07T08:26:31+00:00",
-  "cash": 996.65,
-  "equity": 996.65,
-  "total_return_pct": -0.33,
-  "open_positions": 0,
+  "updated_at": "2026-12-07T22:53:57+00:00",
+  "cash": 896.65,
+  "equity": 995.34,
+  "total_return_pct": -0.47,
+  "open_positions": 1,
   "closed_trades": 3,
   "wins": 1,
   "losses": 2,
@@ -67,7 +67,22 @@
       "profit_ratio": 0.02067
     }
   ],
-  "open_details": [],
+  "open_details": [
+    {
+      "id": "ETH/USDT_SignalLab_1796655600",
+      "pair": "ETH/USDT",
+      "strategy": "SignalLab",
+      "tf": "1h",
+      "open_time": "2026-12-07 15:00:00+00:00",
+      "open_price": 1473.27,
+      "amount": 0.06787622092352387,
+      "stake": 100.0,
+      "stop": 1406.9728499999999,
+      "target1": 1488.0027,
+      "target2": 1517.4681,
+      "score": 60
+    }
+  ],
   "equity_curve": [
     {
       "time": "2026-11-30T18:16:31+00:00",
@@ -240,8 +255,12 @@
     {
       "time": "2026-12-07T08:26:31+00:00",
       "equity": 996.65
+    },
+    {
+      "time": "2026-12-07T22:53:57+00:00",
+      "equity": 995.34
     }
   ],
-  "bars_processed_this_run": 171,
+  "bars_processed_this_run": 303,
   "mode": "SIMULATION IN GITHUB ACTIONS. NO REAL ORDERS."
 }
