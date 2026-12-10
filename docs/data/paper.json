@@ -1,14 +1,33 @@
 {
-  "updated_at": "2026-12-09T21:02:55+00:00",
-  "cash": 902.65,
-  "equity": 1002.37,
-  "total_return_pct": 0.24,
-  "open_positions": 1,
-  "closed_trades": 5,
+  "updated_at": "2026-12-10T09:41:29+00:00",
+  "cash": 998.15,
+  "equity": 998.15,
+  "total_return_pct": -0.18,
+  "open_positions": 0,
+  "closed_trades": 6,
   "wins": 3,
-  "losses": 2,
-  "profit_abs": 2.65,
+  "losses": 3,
+  "profit_abs": -1.85,
   "recent_trades": [
+    {
+      "id": "BTC/USDT_SignalLab15_1796826600",
+      "pair": "BTC/USDT",
+      "strategy": "SignalLab15",
+      "tf": "15m",
+      "open_time": "2026-12-09 14:30:00+00:00",
+      "open_price": 50238.1,
+      "amount": 0.001990521138339229,
+      "stake": 100.0,
+      "stop": 47977.3855,
+      "target1": 50740.481,
+      "target2": 51745.243,
+      "score": 65,
+      "close_price": 47977.3855,
+      "close_time": "2026-12-10 08:30:00+00:00",
+      "exit_reason": "stop_loss",
+      "profit_abs": -4.5,
+      "profit_ratio": -0.045
+    },
     {
       "id": "ETH/USDT_SignalLab_1796810400",
       "pair": "ETH/USDT",
@@ -105,22 +124,7 @@
       "profit_ratio": 0.02067
     }
   ],
-  "open_details": [
-    {
-      "id": "BTC/USDT_SignalLab15_1796826600",
-      "pair": "BTC/USDT",
-      "strategy": "SignalLab15",
-      "tf": "15m",
-      "open_time": "2026-12-09 14:30:00+00:00",
-      "open_price": 50238.1,
-      "amount": 0.001990521138339229,
-      "stake": 100.0,
-      "stop": 47977.3855,
-      "target1": 50740.481,
-      "target2": 51745.243,
-      "score": 65
-    }
-  ],
+  "open_details": [],
   "equity_curve": [
     {
       "time": "2026-11-30T18:16:31+00:00",
@@ -333,8 +337,12 @@
     {
       "time": "2026-12-09T21:02:55+00:00",
       "equity": 1002.37
+    },
+    {
+      "time": "2026-12-10T09:41:29+00:00",
+      "equity": 998.15
     }
   ],
-  "bars_processed_this_run": 324,
+  "bars_processed_this_run": 261,
   "mode": "SIMULATION IN GITHUB ACTIONS. NO REAL ORDERS."
 }
