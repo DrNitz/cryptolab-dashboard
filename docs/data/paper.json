@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T09:15:00+00:00",
+  "updated_at": "2026-12-12T09:19:21+00:00",
   "cash": 898.15,
   "equity": 998.32,
   "total_return_pct": -0.17,
@@ -372,8 +372,12 @@
     {
       "time": "2026-12-12T09:15:00+00:00",
       "equity": 998.32
+    },
+    {
+      "time": "2026-12-12T09:19:21+00:00",
+      "equity": 998.32
     }
   ],
-  "bars_processed_this_run": 261,
+  "bars_processed_this_run": 3,
   "mode": "SIMULATION IN GITHUB ACTIONS. NO REAL ORDERS."
 }
