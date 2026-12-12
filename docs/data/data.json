@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T09:19:22+00:00",
+  "generated_at": "2026-12-12T10:19:28+00:00",
   "mode": "SIMULATION ONLY. No real orders are placed.",
   "pairs": [
     "BTC/USDT",
@@ -26,16 +26,49 @@
       "strategy": "SignalLab15",
       "tf": "15m",
       "direction": "NO TRADE",
+      "score": 40,
+      "bull": 20,
+      "bear": 40,
+      "bar_time": "2026-12-12 10:00:00+00:00",
+      "price": 47671.9,
+      "atr": 118.69769325962805,
+      "rsi": 60.03107426937085,
+      "vol_ratio": 0.1,
+      "bias_up": false,
+      "bias": 48873.605731964664,
+      "notes": [
+        "15m trend up: close above fast and slow EMA (+20)",
+        "Higher-timeframe bias down (+15 bear)",
+        "Bearish candle (shooting star at resistance) (+20 bear)",
+        "Volume only 0.1x average (+5 bear)"
+      ],
+      "news": null,
+      "bull_pat": false,
+      "bear_pat": true,
+      "bull_engulf": false,
+      "bear_engulf": false,
+      "entry_low": null,
+      "entry_high": null,
+      "stop": null,
+      "target1": null,
+      "target2": null,
+      "rr": null
+    },
+    {
+      "symbol": "ETH/USDT",
+      "strategy": "SignalLab15",
+      "tf": "15m",
+      "direction": "NO TRADE",
       "score": 20,
       "bull": 20,
       "bear": 20,
-      "bar_time": "2026-12-12 09:00:00+00:00",
-      "price": 47715.2,
-      "atr": 131.82762453211976,
-      "rsi": 63.66510688431469,
+      "bar_time": "2026-12-12 10:00:00+00:00",
+      "price": 1462.87,
+      "atr": 2.934701352409906,
+      "rsi": 56.60398668541361,
       "vol_ratio": 0.33,
       "bias_up": false,
-      "bias": 48870.24050357016,
+      "bias": 1479.5032047646068,
       "notes": [
         "15m trend up: close above fast and slow EMA (+20)",
         "Higher-timeframe bias down (+15 bear)",
@@ -54,38 +87,6 @@
       "rr": null
     },
     {
-      "symbol": "ETH/USDT",
-      "strategy": "SignalLab15",
-      "tf": "15m",
-      "direction": "NO TRADE",
-      "score": 30,
-      "bull": 30,
-      "bear": 15,
-      "bar_time": "2026-12-12 09:00:00+00:00",
-      "price": 1466.2,
-      "atr": 3.1583115841244647,
-      "rsi": 66.09874453157877,
-      "vol_ratio": 1.96,
-      "bias_up": false,
-      "bias": 1478.987632103528,
-      "notes": [
-        "15m trend up: close above fast and slow EMA (+20)",
-        "Higher-timeframe bias down (+15 bear)",
-        "Volume 1.96x average (+10)"
-      ],
-      "news": null,
-      "bull_pat": false,
-      "bear_pat": false,
-      "bull_engulf": false,
-      "bear_engulf": false,
-      "entry_low": null,
-      "entry_high": null,
-      "stop": null,
-      "target1": null,
-      "target2": null,
-      "rr": null
-    },
-    {
       "symbol": "SOL/USDT",
       "strategy": "SignalLab15",
       "tf": "15m",
@@ -93,17 +94,17 @@
       "score": 20,
       "bull": 20,
       "bear": 20,
-      "bar_time": "2026-12-12 09:00:00+00:00",
-      "price": 57.92,
-      "atr": 0.15759216703665863,
-      "rsi": 56.540379170664956,
-      "vol_ratio": 0.66,
+      "bar_time": "2026-12-12 10:00:00+00:00",
+      "price": 57.97,
+      "atr": 0.1567974251024061,
+      "rsi": 57.502523795816565,
+      "vol_ratio": 0.29,
       "bias_up": false,
-      "bias": 60.82064760267221,
+      "bias": 60.83255322078377,
       "notes": [
         "15m trend up: close above fast and slow EMA (+20)",
         "Higher-timeframe bias down (+15 bear)",
-        "Volume only 0.66x average (+5 bear)"
+        "Volume only 0.29x average (+5 bear)"
       ],
       "news": null,
       "bull_pat": false,
@@ -125,18 +126,18 @@
       "score": 30,
       "bull": 30,
       "bear": 20,
-      "bar_time": "2026-12-12 08:30:00+00:00",
-      "price": 47576.1,
-      "atr": 195.72878190117535,
-      "rsi": 61.52485666783448,
-      "vol_ratio": 1.67,
+      "bar_time": "2026-12-12 09:30:00+00:00",
+      "price": 47634.3,
+      "atr": 195.29573541478877,
+      "rsi": 63.378256844463756,
+      "vol_ratio": 0.53,
       "bias_up": false,
-      "bias": 52122.43294693611,
+      "bias": 52030.3376137133,
       "notes": [
         "30m trend up: close above fast and slow EMA (+20)",
         "Higher-timeframe bias down (+15 bear)",
-        "Volume only 1.67x average (+5 bear)",
-        "RSI 61.5 in buy band (+10)"
+        "Volume only 0.53x average (+5 bear)",
+        "RSI 63.4 in buy band (+10)"
       ],
       "news": null,
       "bull_pat": false,
@@ -155,27 +156,28 @@
       "strategy": "SignalLab30",
       "tf": "30m",
       "direction": "NO TRADE",
-      "score": 30,
+      "score": 40,
       "bull": 30,
-      "bear": 20,
-      "bar_time": "2026-12-12 08:30:00+00:00",
-      "price": 1463.87,
-      "atr": 5.247614439647977,
-      "rsi": 62.79191521806079,
-      "vol_ratio": 0.69,
+      "bear": 40,
+      "bar_time": "2026-12-12 09:30:00+00:00",
+      "price": 1462.94,
+      "atr": 5.231259389288302,
+      "rsi": 60.508003258893844,
+      "vol_ratio": 1.34,
       "bias_up": false,
-      "bias": 1542.3932493787452,
+      "bias": 1540.5475321052656,
       "notes": [
         "30m trend up: close above fast and slow EMA (+20)",
         "Higher-timeframe bias down (+15 bear)",
-        "Volume only 0.69x average (+5 bear)",
-        "RSI 62.8 in buy band (+10)"
+        "Bearish candle (engulfing) (+20 bear)",
+        "Volume only 1.34x average (+5 bear)",
+        "RSI 60.5 in buy band (+10)"
       ],
       "news": null,
       "bull_pat": false,
-      "bear_pat": false,
+      "bear_pat": true,
       "bull_engulf": false,
-      "bear_engulf": false,
+      "bear_engulf": true,
       "entry_low": null,
       "entry_high": null,
       "stop": null,
@@ -191,18 +193,18 @@
       "score": 35,
       "bull": 10,
       "bear": 35,
-      "bar_time": "2026-12-12 08:30:00+00:00",
-      "price": 57.75,
-      "atr": 0.25605987608786407,
-      "rsi": 54.92065035358254,
-      "vol_ratio": 1.22,
+      "bar_time": "2026-12-12 09:30:00+00:00",
+      "price": 57.73,
+      "atr": 0.2511944849941284,
+      "rsi": 54.18236904176684,
+      "vol_ratio": 1.43,
       "bias_up": false,
-      "bias": 64.39647040276473,
+      "bias": 64.24319680277438,
       "notes": [
         "30m trend down or flat (+15 bear)",
         "Higher-timeframe bias down (+15 bear)",
-        "Volume only 1.22x average (+5 bear)",
-        "RSI 54.9 in buy band (+10)"
+        "Volume only 1.43x average (+5 bear)",
+        "RSI 54.2 in buy band (+10)"
       ],
       "news": null,
       "bull_pat": false,
@@ -221,25 +223,25 @@
       "strategy": "SignalLab",
       "tf": "1h",
       "direction": "NO TRADE",
-      "score": 30,
-      "bull": 30,
-      "bear": 20,
-      "bar_time": "2026-12-12 08:00:00+00:00",
-      "price": 47576.1,
-      "atr": 353.14756246182793,
-      "rsi": 58.04651882077621,
-      "vol_ratio": 1.1,
+      "score": 40,
+      "bull": 20,
+      "bear": 40,
+      "bar_time": "2026-12-12 09:00:00+00:00",
+      "price": 47634.3,
+      "atr": 347.70845085741166,
+      "rsi": 59.07388050415416,
+      "vol_ratio": 0.26,
       "bias_up": false,
-      "bias": 58400.93054451249,
+      "bias": 58425.12713820743,
       "notes": [
         "1h trend up: close above fast and slow EMA (+20)",
         "Higher-timeframe bias down (+15 bear)",
-        "Volume only 1.1x average (+5 bear)",
-        "RSI 58.0 in buy band (+10)"
+        "Bearish candle (shooting star at resistance) (+20 bear)",
+        "Volume only 0.26x average (+5 bear)"
       ],
       "news": null,
       "bull_pat": false,
-      "bear_pat": false,
+      "bear_pat": true,
       "bull_engulf": false,
       "bear_engulf": false,
       "entry_low": null,
@@ -257,18 +259,18 @@
       "score": 30,
       "bull": 30,
       "bear": 20,
-      "bar_time": "2026-12-12 08:00:00+00:00",
-      "price": 1463.87,
-      "atr": 10.070811569845764,
-      "rsi": 57.38238004217062,
-      "vol_ratio": 1.18,
+      "bar_time": "2026-12-12 09:00:00+00:00",
+      "price": 1462.94,
+      "atr": 9.86575360057107,
+      "rsi": 56.601007308441034,
+      "vol_ratio": 0.8,
       "bias_up": false,
-      "bias": 1709.0699905071442,
+      "bias": 1710.3452396086263,
       "notes": [
         "1h trend up: close above fast and slow EMA (+20)",
         "Higher-timeframe bias down (+15 bear)",
-        "Volume only 1.18x average (+5 bear)",
-        "RSI 57.4 in buy band (+10)"
+        "Volume only 0.8x average (+5 bear)",
+        "RSI 56.6 in buy band (+10)"
       ],
       "news": null,
       "bull_pat": false,
@@ -290,18 +292,18 @@
       "score": 35,
       "bull": 10,
       "bear": 35,
-      "bar_time": "2026-12-12 08:00:00+00:00",
-      "price": 57.75,
-      "atr": 0.46549685691246223,
-      "rsi": 52.15662048577423,
-      "vol_ratio": 1.17,
+      "bar_time": "2026-12-12 09:00:00+00:00",
+      "price": 57.73,
+      "atr": 0.4579613671330011,
+      "rsi": 51.81181610801248,
+      "vol_ratio": 0.75,
       "bias_up": false,
-      "bias": 70.38430291165146,
+      "bias": 70.47918557095618,
       "notes": [
         "1h trend down or flat (+15 bear)",
         "Higher-timeframe bias down (+15 bear)",
-        "Volume only 1.17x average (+5 bear)",
-        "RSI 52.2 in buy band (+10)"
+        "Volume only 0.75x average (+5 bear)",
+        "RSI 51.8 in buy band (+10)"
       ],
       "news": null,
       "bull_pat": false,
@@ -353,20 +355,20 @@
         {
           "pair": "BTC/USDT",
           "bars": 900,
-          "from": "2026-12-03 00:15:00+00:00",
-          "to": "2026-12-12 09:00:00+00:00"
+          "from": "2026-12-03 01:15:00+00:00",
+          "to": "2026-12-12 10:00:00+00:00"
         },
         {
           "pair": "ETH/USDT",
           "bars": 900,
-          "from": "2026-12-03 00:15:00+00:00",
-          "to": "2026-12-12 09:00:00+00:00"
+          "from": "2026-12-03 01:15:00+00:00",
+          "to": "2026-12-12 10:00:00+00:00"
         },
         {
           "pair": "SOL/USDT",
           "bars": 900,
-          "from": "2026-12-03 00:15:00+00:00",
-          "to": "2026-12-12 09:00:00+00:00"
+          "from": "2026-12-03 01:15:00+00:00",
+          "to": "2026-12-12 10:00:00+00:00"
         }
       ]
     },
@@ -376,20 +378,20 @@
         {
           "pair": "BTC/USDT",
           "bars": 900,
-          "from": "2026-11-23 15:00:00+00:00",
-          "to": "2026-12-12 08:30:00+00:00"
+          "from": "2026-11-23 16:00:00+00:00",
+          "to": "2026-12-12 09:30:00+00:00"
         },
         {
           "pair": "ETH/USDT",
           "bars": 900,
-          "from": "2026-11-23 15:00:00+00:00",
-          "to": "2026-12-12 08:30:00+00:00"
+          "from": "2026-11-23 16:00:00+00:00",
+          "to": "2026-12-12 09:30:00+00:00"
         },
         {
           "pair": "SOL/USDT",
           "bars": 900,
-          "from": "2026-11-23 15:00:00+00:00",
-          "to": "2026-12-12 08:30:00+00:00"
+          "from": "2026-11-23 16:00:00+00:00",
+          "to": "2026-12-12 09:30:00+00:00"
         }
       ]
     },
@@ -399,20 +401,20 @@
         {
           "pair": "BTC/USDT",
           "bars": 900,
-          "from": "2026-11-04 21:00:00+00:00",
-          "to": "2026-12-12 08:00:00+00:00"
+          "from": "2026-11-04 22:00:00+00:00",
+          "to": "2026-12-12 09:00:00+00:00"
         },
         {
           "pair": "ETH/USDT",
           "bars": 900,
-          "from": "2026-11-04 21:00:00+00:00",
-          "to": "2026-12-12 08:00:00+00:00"
+          "from": "2026-11-04 22:00:00+00:00",
+          "to": "2026-12-12 09:00:00+00:00"
         },
         {
           "pair": "SOL/USDT",
           "bars": 900,
-          "from": "2026-11-04 21:00:00+00:00",
-          "to": "2026-12-12 08:00:00+00:00"
+          "from": "2026-11-04 22:00:00+00:00",
+          "to": "2026-12-12 09:00:00+00:00"
         }
       ]
     }
