@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-17T09:53:42+00:00",
-  "cash": 994.58,
-  "equity": 994.58,
-  "total_return_pct": -0.54,
-  "open_positions": 0,
+  "updated_at": "2026-12-17T16:37:28+00:00",
+  "cash": 894.58,
+  "equity": 994.37,
+  "total_return_pct": -0.56,
+  "open_positions": 1,
   "closed_trades": 8,
   "wins": 4,
   "losses": 4,
@@ -162,7 +162,22 @@
       "profit_ratio": 0.02067
     }
   ],
-  "open_details": [],
+  "open_details": [
+    {
+      "id": "SOL/USDT_SignalLab15_1797521400",
+      "pair": "SOL/USDT",
+      "strategy": "SignalLab15",
+      "tf": "15m",
+      "open_time": "2026-12-17 15:30:00+00:00",
+      "open_price": 57.26,
+      "amount": 1.7464198393293748,
+      "stake": 100.0,
+      "stop": 54.683299999999996,
+      "target1": 57.8326,
+      "target2": 58.9778,
+      "score": 65
+    }
+  ],
   "equity_curve": [
     {
       "time": "2026-11-30T18:16:31+00:00",
@@ -467,8 +482,12 @@
     {
       "time": "2026-12-17T09:53:42+00:00",
       "equity": 994.58
+    },
+    {
+      "time": "2026-12-17T16:37:28+00:00",
+      "equity": 994.37
     }
   ],
-  "bars_processed_this_run": 72,
+  "bars_processed_this_run": 144,
   "mode": "SIMULATION IN GITHUB ACTIONS. NO REAL ORDERS."
 }
