@@ -1,14 +1,33 @@
 {
-  "updated_at": "2026-12-19T02:14:06+00:00",
-  "cash": 890.08,
-  "equity": 992.49,
-  "total_return_pct": -0.75,
+  "updated_at": "2026-12-19T07:58:36+00:00",
+  "cash": 893.08,
+  "equity": 993.41,
+  "total_return_pct": -0.66,
   "open_positions": 1,
-  "closed_trades": 9,
-  "wins": 4,
+  "closed_trades": 10,
+  "wins": 5,
   "losses": 5,
-  "profit_abs": -9.92,
+  "profit_abs": -6.92,
   "recent_trades": [
+    {
+      "id": "SOL/USDT_SignalLab15_1797638400",
+      "pair": "SOL/USDT",
+      "strategy": "SignalLab15",
+      "tf": "15m",
+      "open_time": "2026-12-19 00:00:00+00:00",
+      "open_price": 58.14,
+      "amount": 1.7199862401100792,
+      "stake": 100.0,
+      "stop": 55.5237,
+      "target1": 58.7214,
+      "target2": 59.8842,
+      "score": 65,
+      "close_price": 59.8842,
+      "close_time": "2026-12-19 02:00:00+00:00",
+      "exit_reason": "target_2",
+      "profit_abs": 3.0,
+      "profit_ratio": 0.03
+    },
     {
       "id": "SOL/USDT_SignalLab15_1797521400",
       "pair": "SOL/USDT",
@@ -183,17 +202,17 @@
   ],
   "open_details": [
     {
-      "id": "SOL/USDT_SignalLab15_1797638400",
+      "id": "SOL/USDT_SignalLab15_1797645600",
       "pair": "SOL/USDT",
       "strategy": "SignalLab15",
       "tf": "15m",
-      "open_time": "2026-12-19 00:00:00+00:00",
-      "open_price": 58.14,
-      "amount": 1.7199862401100792,
+      "open_time": "2026-12-19 02:00:00+00:00",
+      "open_price": 59.92,
+      "amount": 1.6688918558077437,
       "stake": 100.0,
-      "stop": 55.5237,
-      "target1": 58.7214,
-      "target2": 59.8842,
+      "stop": 57.2236,
+      "target1": 60.519200000000005,
+      "target2": 61.717600000000004,
       "score": 65
     }
   ],
@@ -533,8 +552,12 @@
     {
       "time": "2026-12-19T02:14:06+00:00",
       "equity": 992.49
+    },
+    {
+      "time": "2026-12-19T07:58:36+00:00",
+      "equity": 993.41
     }
   ],
-  "bars_processed_this_run": 72,
+  "bars_processed_this_run": 117,
   "mode": "SIMULATION IN GITHUB ACTIONS. NO REAL ORDERS."
 }
